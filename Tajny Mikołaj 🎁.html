@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tajny Mikołaj 🎁</title>
+<style>
+:root{--bg1:#fff6ec;--bg2:#ffe3d6;--card:rgba(255,255,255,.82);--tx:#2b1a14;--mut:#7a655b;--ac:#c62d3d;--ac2:#e8574a;--acx:#fff;--gr:#1f7a4d;--bd:rgba(198,45,61,.22);--ok:#1e7e46;--er:#b42318;--flake:rgba(120,160,200,.75);--glow:rgba(255,190,80,.55);--in:#fffdf9;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg1:#0e1a22;--bg2:#1a0f16;--card:rgba(30,32,44,.78);--tx:#f6efe8;--mut:#a9b0bd;--ac:#e5483f;--ac2:#ff7a59;--gr:#4fd08a;--bd:rgba(255,255,255,.14);--ok:#5fd08a;--er:#ff8a80;--flake:rgba(255,255,255,.85);--glow:rgba(255,200,90,.5);--in:rgba(10,14,22,.7);color-scheme:dark}}
+:root[data-theme="dark"]{--bg1:#0e1a22;--bg2:#1a0f16;--card:rgba(30,32,44,.78);--tx:#f6efe8;--mut:#a9b0bd;--ac:#e5483f;--ac2:#ff7a59;--gr:#4fd08a;--bd:rgba(255,255,255,.14);--ok:#5fd08a;--er:#ff8a80;--flake:rgba(255,255,255,.85);--glow:rgba(255,200,90,.5);--in:rgba(10,14,22,.7);color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+html,body{min-height:100%}
+body{margin:0;background:linear-gradient(160deg,var(--bg1),var(--bg2)) fixed;color:var(--tx);font:16px/1.45 -apple-system,system-ui,"Segoe UI",Roboto,sans-serif;overflow-x:hidden}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+.lights{position:relative;height:54px;margin:0 -8px;z-index:2;pointer-events:none}
+.lights:before{content:"";position:absolute;left:-4%;right:-4%;top:-26px;height:48px;border-bottom:2px solid rgba(60,50,45,.55);border-radius:0 0 50% 50%/0 0 100% 100%}
+.lights i{position:absolute;top:0;width:13px;height:19px;border-radius:50% 50% 55% 55%;background:var(--c);box-shadow:0 0 12px 4px var(--c);animation:tw 2.4s infinite ease-in-out;animation-delay:var(--d)}
+.lights i:before{content:"";position:absolute;top:-5px;left:3px;width:7px;height:6px;background:#4a403b;border-radius:2px}
+@keyframes tw{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.88)}}
+main{position:relative;z-index:2;max-width:480px;margin:0 auto;padding:0 16px 32px}
+h1{font-size:2rem;margin:6px 0 4px;text-align:center;letter-spacing:.5px;background:linear-gradient(90deg,var(--ac),#f2b441,var(--gr),var(--ac));background-size:300% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:flow 8s linear infinite;filter:drop-shadow(0 0 10px var(--glow))}
+@keyframes flow{to{background-position:300% 0}}
+p.sub{color:var(--mut);margin:0 0 16px;text-align:center}
+.tabs{display:flex;gap:8px;margin-bottom:14px}
+.tabs button{flex:1;padding:12px;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:14px;font:inherit;font-weight:700;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:transform .15s}
+.tabs button:active{transform:scale(.97)}
+.tabs button.on{background:linear-gradient(135deg,var(--ac),var(--ac2));color:var(--acx);border-color:transparent;box-shadow:0 4px 18px var(--glow)}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:20px;padding:16px;margin-bottom:14px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 8px 28px rgba(0,0,0,.12);animation:up .5s ease both}
+@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+label{display:block;font-size:.82rem;color:var(--mut);margin:10px 0 4px}
+input,select,textarea{width:100%;padding:12px;border:1px solid var(--bd);border-radius:12px;background:var(--in);color:var(--tx);font:inherit;outline:none;transition:box-shadow .2s,border-color .2s}
+input:focus,select:focus,textarea:focus{border-color:#f2b441;box-shadow:0 0 0 3px var(--glow)}
+textarea{min-height:90px;font-family:ui-monospace,Menlo,monospace;font-size:.78rem;word-break:break-all}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.btn{position:relative;overflow:hidden;width:100%;margin-top:14px;padding:15px;border:0;border-radius:14px;background:linear-gradient(135deg,var(--ac),var(--ac2));color:var(--acx);font:inherit;font-weight:800;box-shadow:0 6px 20px var(--glow);transition:transform .15s}
+.btn:active{transform:scale(.97)}
+.btn:after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);animation:sh 3.5s infinite}
+@keyframes sh{0%,60%{left:-60%}100%{left:130%}}
+.btn.sec{background:transparent;color:var(--tx);border:1px solid var(--bd);box-shadow:none;margin-top:8px}
+.btn.sec:after{display:none}
+.btn:disabled{opacity:.55}
+.msg{margin-top:10px;font-size:.9rem}
+.err{color:var(--er)}.ok{color:var(--ok)}
+.res{text-align:center;padding:26px 10px}
+.gift{font-size:4.5rem;line-height:1;display:inline-block;filter:drop-shadow(0 0 16px var(--glow))}
+.gift.shake{animation:shk .9s ease-in-out}
+@keyframes shk{0%,100%{transform:rotate(0)}15%{transform:rotate(-14deg) scale(1.1)}30%{transform:rotate(14deg) scale(1.15)}45%{transform:rotate(-12deg) scale(1.2)}60%{transform:rotate(12deg) scale(1.25)}80%{transform:scale(1.4) rotate(0)}}
+.big{font-size:2.4rem;font-weight:900;margin:8px 0;background:linear-gradient(90deg,var(--ac),#f2b441,var(--gr));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.big.pop{animation:pop .7s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes pop{from{opacity:0;transform:scale(.2) rotate(-8deg)}to{opacity:1;transform:none}}
+.hide{display:none}
+small{color:var(--mut)}
+.cd{text-align:center;margin:0 0 12px;padding:12px;border-radius:18px;background:var(--card);border:1px solid var(--bd);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 0 22px var(--glow)}
+.cdt{font-size:.88rem;color:var(--mut)}
+.cdn{display:flex;justify-content:center;gap:10px;margin-top:6px}
+.cdn span{min-width:62px;padding:8px 4px;border-radius:12px;background:var(--in);font-size:.72rem;color:var(--mut)}
+.cdn b{display:block;font-size:1.5rem;color:var(--tx);font-variant-numeric:tabular-nums}
+.snd{display:flex;gap:8px;margin-bottom:12px}
+.pill{flex:1;padding:9px;border-radius:999px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font:inherit;font-size:.85rem}
+.pill.on{border-color:#f2b441;box-shadow:0 0 12px var(--glow)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="fx"></canvas>
+<div class="lights" id="lights"></div>
+<main>
+<h1>🎄 Tajny Mikołaj</h1>
+<p class="sub">Bez serwera i bez instalacji – na Androidzie i iPhonie.</p>
+<div class="cd"><div class="cdt" id="cdt"></div><div class="cdn" id="cdn"></div></div>
+<div class="snd"><button type="button" id="mus" class="pill">🎵 Muzyka: wył.</button><button type="button" id="bel" class="pill on">🔔 Dzwoneczki: wł.</button></div>
+
+<div class="tabs">
+<button id="t1" class="on" type="button">🎲 Losowanie</button>
+<button id="t2" type="button">🎁 Mój wynik</button>
+</div>
+
+<section id="p1">
+<div class="card">
+<b>Dla organizatora</b>
+<small><br>Wpisz imiona i dla każdego osobny PIN (min. 6 znaków, najlepiej słowo + cyfry). Wyników nie zobaczy nikt – dostaniesz tylko zaszyfrowany kod.</small>
+<div id="rows"></div>
+<button class="btn" id="draw" type="button">✨ Wylosuj</button>
+<div id="m1" class="msg"></div>
+</div>
+<div id="out" class="card hide">
+<b>Kod losowania</b>
+<small><br>Wyślij go wszystkim (np. na czacie rodzinnym). Sam kod nic nie zdradza bez PIN-u. Każdemu osobno przekaż jego PIN.</small>
+<label for="code">Kod</label>
+<textarea id="code" readonly></textarea>
+<button class="btn" id="copy" type="button">Kopiuj kod</button>
+<button class="btn sec hide" id="share" type="button">Udostępnij…</button>
+</div>
+</section>
+
+<section id="p2" class="hide">
+<div class="card">
+<b>Sprawdź, komu robisz prezent</b>
+<label for="code2">Kod losowania</label>
+<textarea id="code2" placeholder="Wklej kod od organizatora"></textarea>
+<div class="row">
+<div><label for="who">Kim jesteś?</label><select id="who"></select></div>
+<div><label for="pin">Twój PIN</label><input id="pin" type="password" autocomplete="off"></div>
+</div>
+<button class="btn" id="go" type="button">Pokaż wynik</button>
+<div id="m2" class="msg"></div>
+</div>
+<div id="res" class="card res hide">
+<div id="gift" class="gift">🎁</div>
+<div id="lead" class="hide">Kupujesz prezent dla:</div>
+<div class="big hide" id="who2"></div>
+<button class="btn sec hide" id="hideb" type="button">Ukryj wynik</button>
+</div>
+</section>
+</main>
+<script>
+(function(){
+var NAMES=["Mama","Tata","Gabryś","Olek"],ITER=250000,enc=new TextEncoder(),dec=new TextDecoder();
+var $=function(i){return document.getElementById(i)};
+var RM=window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches;
+
+/* światełka */
+var L=$("lights"),cols=["#ff4d4d","#ffc83d","#3ddc84","#4da6ff","#ff7ad9"],n=Math.max(8,Math.floor(Math.min(innerWidth,480)/34));
+for(var i=0;i<n;i++){var b=document.createElement("i"),x=(i+.5)/n,y=Math.sin(Math.PI*x)*22-2;b.style.cssText="left:calc("+(x*100)+"% - 6px);top:"+y+"px;--c:"+cols[i%5]+";--d:-"+(i*.37).toFixed(2)+"s";L.appendChild(b)}
+
+/* śnieg + konfetti */
+var cv=$("fx"),cx=cv.getContext("2d"),W,H,fl=[],cf=[],dpr=Math.min(devicePixelRatio||1,2);
+function rs(){W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0)}
+rs();addEventListener("resize",rs);
+var fc=getComputedStyle(document.documentElement);
+for(var k=0;k<55;k++)fl.push({x:Math.random()*W,y:Math.random()*H,r:1+Math.random()*2.6,v:.3+Math.random()*.9,p:Math.random()*6});
+function confetti(){if(RM)return;var c=["#ff4d4d","#ffc83d","#3ddc84","#4da6ff","#ff7ad9","#fff"];for(var i=0;i<110;i++){var a=Math.random()*Math.PI*2,s=4+Math.random()*9;cf.push({x:W/2,y:H*.45,vx:Math.cos(a)*s,vy:Math.sin(a)*s-5,w:5+Math.random()*5,h:3+Math.random()*4,c:c[i%6],r:Math.random()*6,vr:Math.random()*.4-.2,l:1})}}
+function loop(){
+ cx.clearRect(0,0,W,H);
+ var col=getComputedStyle(document.documentElement).getPropertyValue("--flake")||"#fff";
+ cx.fillStyle=col;
+ fl.forEach(function(f){f.y+=f.v;f.p+=.01;f.x+=Math.sin(f.p)*.4;if(f.y>H+5){f.y=-5;f.x=Math.random()*W}cx.beginPath();cx.arc(f.x,f.y,f.r,0,6.3);cx.fill()});
+ for(var i=cf.length-1;i>=0;i--){var p=cf[i];p.vy+=.28;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;p.l-=.009;if(p.l<=0){cf.splice(i,1);continue}cx.save();cx.globalAlpha=Math.min(1,p.l*2);cx.translate(p.x,p.y);cx.rotate(p.r);cx.fillStyle=p.c;cx.fillRect(-p.w/2,-p.h/2,p.w,p.h);cx.restore()}
+ requestAnimationFrame(loop)
+}
+if(!RM)loop();
+
+/* odliczanie do Wigilii */
+function cd(){var n=new Date(),y=n.getFullYear(),t=new Date(y,11,24),e=new Date(y,11,25);if(n>=e){y++;t=new Date(y,11,24)}
+ var T=$("cdt"),N=$("cdn");
+ if(n>=t&&n<e){T.textContent="Dziś Wigilia! 🎄 Wesołych Świąt!";N.innerHTML="";return}
+ var s=Math.floor((t-n)/1000),d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60),c=s%60;
+ T.textContent="Do Wigilii zostało";
+ N.innerHTML=[[d,d===1?"dzień":"dni"],[h,"godz."],[m,"min"],[c,"sek."]].map(function(x){return"<span><b>"+x[0]+"</b>"+x[1]+"</span>"}).join("")}
+cd();setInterval(cd,1000);
+
+/* dźwięk: muzyczka i dzwoneczki (Web Audio, bez plików) */
+var AC=null,musOn=false,belOn=true,mi=0,mt=null;
+function ctxa(){if(!AC){var C=window.AudioContext||window.webkitAudioContext;if(!C)return null;AC=new C()}if(AC.state==="suspended")AC.resume();return AC}
+function tone(f,t,d,v,type){var a=AC,o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+d+.05)}
+var FQ={C:261.63,D:293.66,E:329.63,F:349.23,G:392};
+var ML="E1,E1,E2,E1,E1,E2,E1,G1,C1.5,D.5,E4,F1,F1,F1.5,F.5,F1,E1,E1,E.5,E.5,G1,G1,F1,D1,C4".split(",").map(function(s){return[FQ[s[0]]*2,parseFloat(s.slice(1))]});
+function step(){if(!musOn)return;var a=ctxa();if(!a)return;var n=ML[mi],d=n[1]*.34;tone(n[0],a.currentTime+.02,Math.max(d*1.6,.5),.09,"triangle");tone(n[0]*2,a.currentTime+.02,.4,.025,"sine");mi=(mi+1)%ML.length;mt=setTimeout(step,d*1000+(mi===0?900:0))}
+function bells(n,big){if(!belOn)return;var a=ctxa();if(!a)return;var P=[1568,1976,2349,2637,3136],t=a.currentTime;for(var i=0;i<n;i++){var f=P[rnd(5)],s=t+i*(big?.07:.12);tone(f,s,big?1.4:.8,big?.09:.06,"sine");tone(f*2.76,s,.5,.03,"sine")}}
+$("mus").onclick=function(){musOn=!musOn;this.classList.toggle("on",musOn);this.textContent="🎵 Muzyka: "+(musOn?"wł.":"wył.");clearTimeout(mt);if(musOn){ctxa();step()}};
+$("bel").onclick=function(){belOn=!belOn;this.classList.toggle("on",belOn);this.textContent="🔔 Dzwoneczki: "+(belOn?"wł.":"wył.");if(belOn)bells(3)};
+document.addEventListener("visibilitychange",function(){if(!AC)return;if(document.hidden)AC.suspend();else if(musOn||belOn)AC.resume()});
+
+/* kryptografia */
+function b64(u){var s="";u.forEach(function(x){s+=String.fromCharCode(x)});return btoa(s).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")}
+function unb64(s){s=s.replace(/-/g,"+").replace(/_/g,"/");while(s.length%4)s+="=";var r=atob(s),u=new Uint8Array(r.length);for(var i=0;i<r.length;i++)u[i]=r.charCodeAt(i);return u}
+function rnd(n){var m=Math.floor(4294967296/n)*n,x;do{x=crypto.getRandomValues(new Uint32Array(1))[0]}while(x>=m);return x%n}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=rnd(i+1),t=a[i];a[i]=a[j];a[j]=t}return a}
+async function key(pin,salt){var k=await crypto.subtle.importKey("raw",enc.encode(pin),"PBKDF2",false,["deriveKey"]);return crypto.subtle.deriveKey({name:"PBKDF2",salt:salt,iterations:ITER,hash:"SHA-256"},k,{name:"AES-GCM",length:256},false,["encrypt","decrypt"])}
+function msg(id,t,c){var e=$(id);e.textContent=t;e.className="msg "+(c||"")}
+function show(n){$("p1").classList.toggle("hide",n!==1);$("p2").classList.toggle("hide",n!==2);$("t1").classList.toggle("on",n===1);$("t2").classList.toggle("on",n===2)}
+$("t1").onclick=function(){show(1)};$("t2").onclick=function(){show(2)};
+
+var rows=$("rows");
+NAMES.forEach(function(n,i){
+ var d=document.createElement("div");d.className="row";
+ d.innerHTML='<div><label>Osoba '+(i+1)+'</label><input class="nm" value="'+n+'"></div><div><label>PIN</label><input class="pn" type="text" autocomplete="off" autocapitalize="off"></div>';
+ rows.appendChild(d);
+});
+
+$("draw").onclick=async function(){
+ try{
+  var nm=[].map.call(document.querySelectorAll(".nm"),function(x){return x.value.trim()});
+  var pn=[].map.call(document.querySelectorAll(".pn"),function(x){return x.value});
+  if(nm.some(function(x){return !x}))return msg("m1","Uzupełnij wszystkie imiona.","err");
+  if(new Set(nm.map(function(x){return x.toLowerCase()})).size!==4)return msg("m1","Imiona muszą być różne.","err");
+  if(pn.some(function(x){return x.length<6}))return msg("m1","Każdy PIN musi mieć min. 6 znaków.","err");
+  if(new Set(pn).size!==4)return msg("m1","PIN-y muszą być różne.","err");
+  $("draw").disabled=true;msg("m1","Losuję i szyfruję…");
+  var order=shuffle(nm),give={};
+  order.forEach(function(x,i){give[x]=order[(i+1)%4]});
+  var out=[];
+  for(var i=0;i<4;i++){
+   var salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12));
+   var k=await key(pn[i],salt);
+   var ct=new Uint8Array(await crypto.subtle.encrypt({name:"AES-GCM",iv:iv},k,enc.encode(give[nm[i]])));
+   out.push({n:nm[i],s:b64(salt),i:b64(iv),c:b64(ct)});
+  }
+  var code=b64(enc.encode(JSON.stringify({v:1,p:out})));
+  $("code").value=code;$("out").classList.remove("hide");$("code2").value=code;
+  fill(out.map(function(x){return x.n}));
+  msg("m1","Gotowe! Nikt (łącznie z Tobą) nie widzi wyników.","ok");
+  confetti();
+  $("out").scrollIntoView({behavior:"smooth"});
+ }catch(e){msg("m1","Coś poszło nie tak. Spróbuj ponownie.","err")}
+ $("draw").disabled=false;
+};
+
+$("copy").onclick=async function(){
+ var t=$("code").value;
+ try{await navigator.clipboard.writeText(t);$("copy").textContent="Skopiowano ✓"}
+ catch(e){$("code").select();try{document.execCommand("copy");$("copy").textContent="Skopiowano ✓"}catch(x){}}
+};
+if(navigator.share){$("share").classList.remove("hide");$("share").onclick=function(){navigator.share({title:"Tajny Mikołaj",text:$("code").value}).catch(function(){})}}
+
+function fill(names){var s=$("who");s.innerHTML="";names.forEach(function(n){var o=document.createElement("option");o.value=o.textContent=n;s.appendChild(o)})}
+fill(NAMES);
+
+function parse(c){try{var o=JSON.parse(dec.decode(unb64(c.trim())));if(o.v===1&&Array.isArray(o.p))return o}catch(e){}return null}
+$("code2").addEventListener("input",function(){var o=parse(this.value);if(o)fill(o.p.map(function(x){return x.n}))});
+
+function reset(){$("res").classList.add("hide");$("who2").textContent="";$("who2").className="big hide";$("lead").classList.add("hide");$("hideb").classList.add("hide");$("gift").className="gift";$("gift").classList.remove("hide");$("pin").value=""}
+$("go").onclick=async function(){
+ var o=parse($("code2").value);
+ if(!o)return msg("m2","Nieprawidłowy kod losowania.","err");
+ var p=o.p.find(function(x){return x.n===$("who").value});
+ if(!p||!$("pin").value)return msg("m2","Wybierz imię i wpisz PIN.","err");
+ ctxa();$("go").disabled=true;msg("m2","Sprawdzam…");
+ try{
+  var k=await key($("pin").value,unb64(p.s));
+  var pt=await crypto.subtle.decrypt({name:"AES-GCM",iv:unb64(p.i)},k,unb64(p.c));
+  var name=dec.decode(pt);msg("m2","");
+  reset();$("res").classList.remove("hide");$("res").scrollIntoView({behavior:"smooth"});
+  $("gift").classList.add("shake");bells(4);
+  setTimeout(function(){
+   $("gift").classList.add("hide");$("lead").classList.remove("hide");
+   var w=$("who2");w.textContent=name;w.className="big pop";$("hideb").classList.remove("hide");confetti();bells(9,true);
+  },RM?0:950);
+ }catch(e){msg("m2","Nieprawidłowy PIN lub kod.","err")}
+ $("go").disabled=false;
+};
+$("hideb").onclick=reset;
+})();
+</script>
+</body>
+</html>
